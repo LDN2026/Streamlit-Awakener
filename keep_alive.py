@@ -1,11 +1,11 @@
 import os
 from playwright.sync_api import sync_playwright
 
-APP_URL = os.environ.get("STREAMLIT_URL")
+APP_URL = os.environ.get("https://syllabus-bot-chem1111.streamlit.app")
 
 def run():
     if not APP_URL:
-        raise ValueError("STREAMLIT_URL environment variable is not set.")
+        raise ValueError("'https://syllabus-bot-chem1111.streamlit.app' environment variable is not set.")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -25,7 +25,7 @@ def run():
         if text_input.is_visible():
             print("Found input field. Typing keep-alive text...")
             text_input.click()
-            text_input.fill("ping")
+            text_input.fill("AUTOMATED MESSAGE")
             text_input.press("Enter")
             page.wait_for_timeout(3000)
         else:
