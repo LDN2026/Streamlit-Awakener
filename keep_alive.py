@@ -1,11 +1,11 @@
 import os
 from playwright.sync_api import sync_playwright
 
-APP_URL = os.environ.get("https://syllabus-bot-chem1111.streamlit.app")
+APP_URL = os.environ.get("STREAMLIT_URL")
 
 def run():
     if not APP_URL:
-        raise ValueError("'https://syllabus-bot-chem1111.streamlit.app' environment variable is not set.")
+        raise ValueError("STREAMLIT_URL environment variable is not set.")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
