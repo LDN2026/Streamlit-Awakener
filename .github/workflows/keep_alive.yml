@@ -1,0 +1,29 @@
+name: Keep Streamlit App Alive (Overnight)
+
+on:
+  schedule:
+    # Runs at 8:00 PM, 12:00 AM, 4:00 AM, and 8:00 AM Central Time (CST)
+    - cron: '0 2,6,10,14 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Run keep-alive script
+        env:
+          STREAMLIT_URL: ${{ secrets.STREAMLIT_URL }}
+        run: python keep_alive.py
